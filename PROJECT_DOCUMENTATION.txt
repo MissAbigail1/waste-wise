@@ -1,0 +1,492 @@
+================================================================================
+                    WASTE WISE - PROJECT DOCUMENTATION
+                            Migration Guide
+================================================================================
+
+Date Created: November 2, 2025
+Project: Waste Wise - Integrated Waste Management Platform
+Target Environment: Trae AI IDE
+
+
+================================================================================
+1. PLATFORM OVERVIEW - MINI PRODUCT REQUIREMENTS DOCUMENT
+================================================================================
+
+PROJECT VISION:
+Waste Wise is a comprehensive waste management platform designed to connect 
+residential customers with professional waste collectors through a unified 
+digital ecosystem. The platform enables sustainable waste management with 
+real-time tracking, inventory management, and payment processing.
+
+CORE VALUE PROPOSITION:
+- Simplifies waste collection scheduling for customers
+- Provides efficient route planning for collectors
+- Offers administrative oversight and reporting for business operations
+- Promotes sustainability with data-driven insights
+- Enables seamless payments and financial management
+
+PRIMARY USERS:
+1. Customers: Residents scheduling waste collections and managing payments
+2. Collectors: Field workers managing collections and route optimization
+3. Administrators: Business managers overseeing operations, payments, and reports
+4. Support Staff: Customer service representatives managing inquiries
+
+KEY FEATURES BY PORTAL:
+
+CUSTOMER PORTAL:
+- Schedule waste collection services
+- View collection history and upcoming appointments
+- Make online payments for services
+- Access sustainability insights and education
+- Receive training materials and guidelines
+- View and manage support tickets
+- Personalized settings and preferences
+
+COLLECTOR PORTAL:
+- View assigned collection routes and schedules
+- Update collection status in real-time
+- Access customer information and history
+- Track earnings and performance metrics
+- Manage personal profile and availability
+- View historical collections and statistics
+
+ADMIN PORTAL:
+- Manage customers, collectors, and staff accounts
+- View and manage all collections (active & completed)
+- Process and track all payments
+- Access comprehensive reports and analytics
+- Manage service inquiries and support tickets
+- View system-wide inventory and metrics
+- Configure system settings and training materials
+- Monitor user management and permissions
+
+PLATFORM OBJECTIVES:
+1. Reduce friction in waste collection scheduling
+2. Improve transparency in waste management operations
+3. Enable real-time tracking and accountability
+4. Streamline financial transactions
+5. Support sustainability initiatives with data insights
+6. Provide comprehensive admin controls and reporting
+
+
+================================================================================
+2. ENVIRONMENT VARIABLES & CONFIGURATION
+================================================================================
+
+REQUIRED ENVIRONMENT VARIABLES:
+
+Authentication & Database:
+- POSTGRES_URL: PostgreSQL connection string (primary pooled connection)
+- POSTGRES_PRISMA_URL: PostgreSQL connection for Prisma ORM (if used)
+- POSTGRES_URL_NON_POOLING: Direct PostgreSQL connection (non-pooled)
+- POSTGRES_HOST: Database host address
+- POSTGRES_PORT: Database port number
+- POSTGRES_USER: Database username
+- POSTGRES_PASSWORD: Database password
+- POSTGRES_DATABASE: Database name
+
+Airtable Integration:
+- AIRTABLE_API_KEY: Airtable API key
+- AIRTABLE_BASE_ID: Airtable Base ID containing your tables
+
+Security & Secrets:
+- CRON_SECRET: Secret key for scheduled tasks and CRON jobs
+
+OPTIONAL ENVIRONMENT VARIABLES (Future Implementation):
+- STRIPE_SECRET_KEY: Stripe API secret key (payments - pending feature)
+- STRIPE_PUBLISHABLE_KEY: Stripe public key (payments - pending feature)
+- NEXT_PUBLIC_STRIPE_PUBLISHABLE_KEY: Public Stripe key (client-side)
+
+
+================================================================================
+3. DESIGN SYSTEM & VISUAL IDENTITY
+================================================================================
+
+DESIGN DIRECTION:
+Modern, clean, and professional aesthetic with environmental consciousness.
+The design emphasizes trust, sustainability, and user accessibility across
+all three portals. Color palette reflects environmental stewardship with
+earthy tones and vibrant accents.
+
+COLOR PALETTE:
+60% Primary Green (Environmental Theme):
+  Light Mode: oklch(0.45 0.15 155) - Main brand color
+  Dark Mode: oklch(0.55 0.15 155) - Brighter green for dark backgrounds
+  
+30% Secondary White/Light (Clean & Minimal):
+  Light Mode: oklch(0.98 0 0) - Off-white background
+  Dark Mode: oklch(0.25 0.02 155) - Dark secondary
+  
+10% Accent Yellow (Call-to-Action):
+  Light Mode: oklch(0.85 0.15 85) - Warm accent for highlights
+  Dark Mode: oklch(0.75 0.15 85) - Adjusted for dark mode contrast
+
+Neutral Colors:
+- Foreground Text: oklch(0.25 0.05 150) - Dark text on light
+- Border: oklch(0.9 0.02 155) - Subtle borders
+- Muted: oklch(0.96 0.01 155) - Subdued elements
+- Destructive: oklch(0.577 0.245 27.325) - Error states
+
+TYPOGRAPHY:
+Font Family: Geist (Primary) & Geist Mono (Technical)
+- Font Sans: Geist, Geist Fallback
+- Font Mono: Geist Mono, Geist Mono Fallback
+
+Typography Scale:
+- Body text line-height: 1.4-1.6 (leading-relaxed)
+- Maximum 2 font families across entire platform
+- Semantic heading hierarchy maintained
+- Responsive scaling for mobile-first design
+
+SPACING & LAYOUT:
+- Base radius: 0.5rem (8px)
+- Uses Tailwind spacing scale (p-4, gap-4, etc.)
+- Primary layout method: Flexbox (default)
+- Secondary layout method: CSS Grid (complex 2D layouts)
+- Mobile-first responsive design approach
+
+COMPONENT LIBRARY:
+Built with shadcn/ui components:
+- Button, Card, Input, Select, Dialog, Dropdown Menu
+- Tabs, Accordion, Alert, Avatar, Badge
+- Form components with React Hook Form integration
+- Charts using Recharts for data visualization
+- Toast notifications via Sonner
+- Sidebar navigation components
+
+ACCESSIBILITY:
+- Semantic HTML elements (main, header, nav, footer)
+- ARIA labels and roles for screen readers
+- Keyboard navigation support
+- Color contrast ratios meet WCAG AA standards
+- Alt text for all meaningful images
+
+
+================================================================================
+4. TECHNOLOGY STACK
+================================================================================
+
+FRONTEND FRAMEWORK:
+- Next.js 15.2.4 (App Router)
+- React 19 with latest hooks
+- TypeScript for type safety
+- Tailwind CSS v4 (utility-first styling)
+
+UI & COMPONENT LIBRARIES:
+- shadcn/ui (comprehensive component library)
+- Radix UI primitives (base for accessible components)
+- Lucide React (icon library)
+- Embla Carousel (carousel/slider functionality)
+- React Day Picker (date selection)
+- React Resizable Panels (layout management)
+
+FORM MANAGEMENT:
+- React Hook Form (form state management)
+- Zod (schema validation)
+- @hookform/resolvers (integration layer)
+
+DATA VISUALIZATION:
+- Recharts (charting library)
+- Chart.js compatibility (if needed)
+
+NOTIFICATIONS & FEEDBACK:
+- Sonner (toast notifications)
+- Built-in error handling and alerts
+
+THEMING:
+- next-themes (dark mode support)
+- CSS custom properties for design tokens
+- oklch color space for better color management
+
+BACKEND & DATABASE:
+- PostgreSQL (primary database)
+- Prisma ORM (optional, connections configured)
+- Supabase (authentication & real-time features - disabled, ready to enable)
+- Next.js API Routes (serverless functions)
+
+AUTHENTICATION (READY TO IMPLEMENT):
+- Supabase Auth (@supabase/supabase-js)
+- Server-side rendering support (@supabase/ssr)
+- Row-Level Security (RLS) for data protection
+- Email/Password authentication pattern
+
+THIRD-PARTY INTEGRATIONS (FUTURE):
+- Stripe (payments - pending implementation)
+- Vercel Analytics (analytics)
+
+DEVELOPMENT TOOLS:
+- ESLint (code linting)
+- PostCSS (CSS processing)
+- Autoprefixer (browser compatibility)
+- TypeScript (type checking)
+
+DEPLOYMENT PLATFORM:
+- Vercel (primary hosting)
+- GitHub integration for automatic deployments
+- Environment variable management via Vercel dashboard
+
+
+================================================================================
+5. COMPLETED TASKS & IMPLEMENTATION STATUS
+================================================================================
+
+COMPLETED IMPLEMENTATIONS:
+
+[✓] Setup Authentication System & Database
+    Status: Infrastructure Ready
+    Details:
+    - PostgreSQL database configured with connection strings
+    - Supabase integration setup and configured
+    - Database connection middleware created
+    - Authentication routing structure established (/app/auth)
+    - Auth pages: login, signup, forgot-password, reset-password, verify-email
+    - Middleware for session management in place
+    - Ready to enable when needed (currently disabled to prevent env var errors)
+    
+[✓] Build Customer Portal
+    Status: Fully Implemented
+    Routes: /customer/*
+    Features:
+    - Dashboard (homepage with overview)
+    - Schedule collection service requests
+    - View payment history and make new payments
+    - Track sustainability metrics and impact
+    - Access educational training materials
+    - Submit and view support tickets
+    - Personalized settings and account management
+    - Pages: page, schedule, payments, collections, support, sustainability, training, settings
+    
+[✓] Build Collector Portal
+    Status: Fully Implemented
+    Routes: /collector/*
+    Features:
+    - Dashboard with assigned routes and collections
+    - Real-time collection tracking
+    - View collection history
+    - Access earnings and performance stats
+    - Optimize collection routes
+    - Profile management and availability settings
+    - Pages: page, collections, route, history, profile
+
+[✓] Build Admin Portal
+    Status: Fully Implemented
+    Routes: /admin/*
+    Features:
+    - Comprehensive user management (customers, collectors, staff)
+    - Collection tracking and management
+    - Payment processing and history
+    - Advanced reporting and analytics
+    - System inventory management
+    - Support ticket and inquiry management
+    - Training material management
+    - System settings and configuration
+    - Pages: page, customers, collectors, collections, payments, reports, settings, 
+             inquiries, inventory, users, training
+
+[✓] Public-Facing Website
+    Status: Fully Implemented
+    Routes: / (homepage and related marketing pages)
+    Features:
+    - Header with navigation
+    - Hero section with primary CTA
+    - Service card highlights
+    - About section
+    - Detailed services section
+    - How it works explainer
+    - Pricing/packages section
+    - Secondary CTA section
+    - Footer with links and info
+
+
+================================================================================
+6. PENDING TASKS & NEXT STEPS
+================================================================================
+
+[⏳ PENDING] Add Payment Integration & Advanced Features
+    Priority: High
+    Scope: 
+    - Integrate Stripe payment processing
+    - Implement subscription management
+    - Add advanced analytics and reporting
+    - Implement real-time notifications
+    - Add customer support chat/messaging
+    - Implement performance optimization
+    - Add automated billing and invoicing
+    - Implement KPI dashboards
+    - Add API rate limiting and monitoring
+    
+    Sub-tasks:
+    1. Stripe SDK integration and configuration
+    2. Payment flow implementation (checkout, receipt, refunds)
+    3. Subscription tier management
+    4. Invoice generation and delivery
+    5. Webhook handling for payment events
+    6. Financial reporting and reconciliation
+    7. KPI metrics and dashboard analytics
+    8. Push notifications and email alerts
+    9. Customer support infrastructure
+    10. Performance optimization and caching strategies
+
+
+================================================================================
+7. PROJECT FILE STRUCTURE OVERVIEW
+================================================================================
+
+/app
+  ├── / (public marketing site)
+  ├── /auth (authentication pages & flows)
+  ├── /customer (customer portal)
+  ├── /collector (collector portal)
+  ├── /admin (admin portal)
+  ├── /api (backend routes & webhooks)
+  ├── layout.tsx (root layout)
+  ├── page.tsx (homepage)
+  └── globals.css (design system & theming)
+
+/components
+  ├── (UI components via shadcn/ui)
+  ├── (Custom components for specific features)
+  └── (Header, Footer, Navigation components)
+
+/lib
+  ├── /supabase (Supabase client configuration)
+  │   ├── client.ts (client-side initialization)
+  │   ├── server.ts (server-side initialization)
+  │   └── middleware.ts (auth middleware)
+  ├── utils.ts (utility functions)
+  └── (Other utility modules)
+
+/public (static assets, images, favicons)
+
+/scripts (database migrations & initialization)
+
+Key Configuration Files:
+- next.config.mjs (Next.js configuration)
+- tsconfig.json (TypeScript configuration)
+- tailwind.config.ts (Tailwind CSS setup)
+- package.json (dependencies & scripts)
+- middleware.ts (request/response middleware)
+
+
+================================================================================
+8. MIGRATION CHECKLIST FOR TRAE AI IDE
+================================================================================
+
+BEFORE MIGRATION:
+- [ ] Export all environment variables from Vercel dashboard
+- [ ] Backup database credentials securely
+- [ ] Document any custom configurations
+- [ ] Export GitHub repository contents
+- [ ] Review and document all API endpoints
+- [ ] Test all three portals in current environment
+
+DURING MIGRATION:
+- [ ] Clone repository to Trae AI IDE
+- [ ] Install all dependencies (npm install)
+- [ ] Configure environment variables in IDE
+- [ ] Test database connections
+- [ ] Verify Supabase integration connectivity
+- [ ] Test authentication flows
+- [ ] Verify all portals load correctly
+- [ ] Test API endpoints
+
+POST-MIGRATION:
+- [ ] Run full test suite
+- [ ] Verify payment flow (when implemented)
+- [ ] Test user registration and login
+- [ ] Validate all portal functionalities
+- [ ] Check responsive design on multiple devices
+- [ ] Review console for errors or warnings
+- [ ] Update deployment configuration
+- [ ] Document any environment-specific changes
+
+
+================================================================================
+9. DEVELOPMENT RECOMMENDATIONS FOR TRAE AI IDE
+================================================================================
+
+WORKFLOW:
+1. Use the structured todo list for tracking payment integration work
+2. Commit changes frequently with meaningful messages
+3. Test each feature across all portals
+4. Maintain consistency with established design system
+5. Document new features and APIs
+
+CODE STANDARDS:
+- Follow TypeScript strict mode
+- Use semantic HTML and ARIA labels
+- Maintain component modularity
+- Keep utility functions DRY
+- Document complex logic with comments
+
+TESTING APPROACH:
+- Test responsiveness on mobile/tablet/desktop
+- Verify accessibility with screen readers
+- Test authentication flows thoroughly
+- Validate form submissions and error handling
+- Test payment processing (Stripe integration)
+
+PERFORMANCE OPTIMIZATION:
+- Implement image optimization with next/image
+- Use dynamic imports for code splitting
+- Leverage Next.js caching strategies
+- Monitor Core Web Vitals
+- Optimize database queries and indexes
+
+DEPLOYMENT:
+- Maintain staging environment for testing
+- Use environment-specific configurations
+- Implement CI/CD pipeline with GitHub
+- Monitor application health and errors
+- Set up automated backups for database
+
+
+================================================================================
+10. IMPORTANT NOTES & CONSTRAINTS
+================================================================================
+
+CURRENT LIMITATIONS:
+- Supabase authentication is disabled due to missing environment variables
+  Fix: Add SUPABASE_URL and NEXT_PUBLIC_SUPABASE_ANON_KEY to environment
+- Payment integration not yet implemented
+- Real-time notifications need infrastructure setup
+- Database migrations not yet applied (scripts available)
+
+SECURITY CONSIDERATIONS:
+- All sensitive data must use environment variables
+- Implement Row-Level Security (RLS) on all database tables
+- Validate all user inputs on both client and server
+- Use HTTPS for all communications
+- Rotate API keys regularly
+- Implement CSRF protection on forms
+- Store passwords hashed with strong algorithms
+
+DATA PRIVACY:
+- Comply with GDPR and local data protection laws
+- Implement data retention policies
+- Provide user data export functionality
+- Establish clear privacy policies
+- Log all data access for audit trails
+
+SCALABILITY CONSIDERATIONS:
+- Database indexing strategy for frequently queried fields
+- Implement caching for frequently accessed data
+- Use CDN for static assets
+- Monitor API rate limits
+- Plan database scaling before reaching capacity
+- Implement load balancing for multiple instances
+
+
+================================================================================
+END OF DOCUMENTATION
+================================================================================
+
+This document serves as the foundation for migrating Waste Wise to Trae AI IDE.
+Use this as a reference guide for understanding the platform architecture,
+completed implementations, and pending work.
+
+For questions or clarifications, refer to the original project repository or
+project documentation in the Vercel dashboard.
+
+Last Updated: November 2, 2025
+================================================================================
